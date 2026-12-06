@@ -1,4 +1,5 @@
 
+import Footer from "./Components/Footer";
 import Hero from "./Components/Hero";
 import Navbar from "./Components/Navbar";
 import Notified from "./Components/Notified";
@@ -19,6 +20,7 @@ function App() {
       <WinterOff/>
       <Notified/>
       <Testimonial/>
+      <Footer/>
     </div>
   )
 }
