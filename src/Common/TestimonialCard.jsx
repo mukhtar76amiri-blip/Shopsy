@@ -1,10 +1,34 @@
 function TestimonialCard({ item }) {
     return (
-        <div className="w-80 h-55 bg-gray-100 rounded-lg space-y-1">
-            <img src={item.image} alt="" className="w-18 h-18 rounded-full mt-4 ml-4" />
-            <p className="text-[12px] px-4 text-gray-700">{item.description}</p>
-            <h1 className="ml-4 font-semibold text-xl">{item.name}</h1>
+        <div className="relative w-full h-[250px] bg-gray-100 rounded-2xl p-7 shadow-lg">
+            {/* Profile Image */}
+            <div className="w-20 h-20 rounded-full overflow-hidden mb-5">
+                {item.image ? (
+                    <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                    />
+                ) : (
+                    <div className="w-full h-full bg-amber-200 flex items-center justify-center text-3xl font-bold">
+                        {item.name.charAt(0)}
+                    </div>
+                )}
+
+            </div>
+            {/* Description */}
+            <p className="relative z-10 text-gray-600 text-[13px]">
+                {item.description}
+            </p>
+
+            {/* Name */}
+            <h2 className="text-xl font-bold mt-1 text-gray-800">
+                {item.name}
+            </h2>
+
         </div>
-    )
+
+    );
 }
+
 export default TestimonialCard;

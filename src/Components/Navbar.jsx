@@ -3,8 +3,6 @@ import { FaSearch } from "react-icons/fa";
 import { FaShoppingCart } from "react-icons/fa";
 import { IoSunnyOutline } from "react-icons/io5";
 import { IoMoonOutline } from "react-icons/io5";
-import { IoMenu } from "react-icons/io5";
-import { IoClose } from "react-icons/io5";
 function Navbar() {
 
 
@@ -36,7 +34,7 @@ function Navbar() {
 
                 <div className="flex justify-between items-center gap-3 relative">
 
-                    <input type="text" placeholder="Search" className="hidden md:block border border-gray-400 rounded-full px-3 py-0.5 pr-10 outline-none " />
+                    <input type="text" placeholder="Search" className="hidden  md:block border border-gray-400 rounded-full px-3 py-0.5 pr-10 outline-none" />
 
                     <FaSearch onClick={OpenSearch} className="absolute right-26" />
 

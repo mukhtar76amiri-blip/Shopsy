@@ -5,7 +5,7 @@ import { MdOutlinePhoneIphone } from "react-icons/md";
 
 function Footer() {
     return (
-        <div className="w-full h-95 bg-[url('/footer-img.png')] bg-cover bg-center bg-no-repeat flex justify-center gap-60 py-10">
+        <div className="w-full h-95 bg-[url('/footer-img.png')] bg-cover bg-center bg-no-repeat flex justify-center gap-40 py-10">
             {/* logo and pragraph */}
             <div className="w-80 flex flex-col justify-start">
                 <div className="flex items-center">
@@ -30,9 +30,9 @@ function Footer() {
             {/* social Links and Address*/}
             <div className="flex flex-col gap-2 text-white">
                 <div className="flex gap-3 ">
-                    <FaInstagram size={30} />
-                    <FaFacebook size={30} />
-                    <CiLinkedin size={30} />
+                    <a href=""><FaInstagram size={30} /></a>
+                    <a href=""><FaFacebook size={30} /></a>
+                    <a href=""><CiLinkedin size={30} /></a>
                 </div>
                 <div className="mt-4">
                     <p className="flex gap-1 justify-center items-center"><span><FaLocationArrow size={12} /></span>Kabul Afghanistan</p>

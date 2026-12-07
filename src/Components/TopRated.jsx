@@ -1,5 +1,6 @@
 import TopRatedCard from "../Common/TopRatetCard";
 
+
 function TopRated() {
     const topRatedInfo = [
         {

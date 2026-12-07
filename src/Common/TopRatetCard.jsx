@@ -1,6 +1,6 @@
 function TopRatedCard({item}) {
     return (
-        <div className="w-60 h-60 bg-gray-100 shadow-md rounded-lg flex flex-col items-center space-y-1 hover:bg-amber-300 hover:text-white">
+        <div className="w-60 h-60 bg-gray-100 shadow-md rounded-lg flex flex-col items-center space-y-1 hover:bg-gray-800 duration-300 hover:text-white">
             <img src={item.Image} alt="" className="w-35 -mt-30"/>
             <p>{item.star}</p>
             <h1 className="text-[17px] font-bold">{item.title}</h1>
