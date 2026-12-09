@@ -3,48 +3,37 @@ import { FaSearch } from "react-icons/fa";
 import { FaShoppingCart } from "react-icons/fa";
 import { IoSunnyOutline } from "react-icons/io5";
 import { IoMoonOutline } from "react-icons/io5";
-function Navbar() {
 
-
+function Navbar({darkMode , toggleTheme}) {
     const [open, setOpen] = useState(false);
-    const [darkMode, setDarkmode] = useState(false);
-    
-
+   
     function OpenSearch() {
         setOpen(!open)
     }
-
-
-    function toggleTheme() {
-        setDarkmode(!darkMode)
-    }
-
-
-
     return (
         <div>
 
-            <div className="flex justify-between p-2 md:px-18 bg-blue-200">
-                <div className="flex  items-center">
+            <div className="flex justify-between p-2 md:px-18 bg-blue-300 dark:bg-gray-500">
+                <div className="flex items-center">
                     <a href="">
-                        <img className="w-10" src="/logo.svg" alt="logo" />
+                        <img className="w-10 hover:scale-125 duration-200" src="/logo.svg" alt="logo" />
                     </a>
-                    <span className="font-bold text-2xl hidden md:block">Shopsy</span>
+                    <span className="font-bold text-2xl hidden md:block dark:text-white">Shopsy</span>
                 </div>
 
-                <div className="flex justify-between items-center gap-3 relative">
+                <div className="flex justify-between items-center gap-4 relative">
 
-                    <input type="text" placeholder="Search" className="hidden  md:block border border-gray-400 rounded-full px-3 py-0.5 pr-10 outline-none" />
+                    <input type="text" placeholder="Search" className="hidden w-40 hover:w-50 duration-200 md:block border-none rounded-full px-3 py-0.5 pr-10 outline-none bg-white dark:bg-gray-800 dark:placeholder-white dark:text-white" />
 
-                    <FaSearch onClick={OpenSearch} className="absolute right-26" />
+                    <FaSearch onClick={OpenSearch} className="absolute right-28 md:dark:text-white" />
 
-                    {open && (<input type="text" placeholder="Search" className="md:hidden border border-gray-400 rounded-full px-3 py-0.5 pr-10 outline-none" />)}
+                    {open && (<input type="text" placeholder="Search"  className="md:hidden border-none  rounded-full px-3 py-0.5 pr-10 outline-none bg-white  dark:placeholder-white" />)}
 
-                    <button onClick={""} className="bg-amber-300 w-12 h-6 rounded-full cursor-pointer">
+                    <button onClick={""} className="bg-amber-400  w-12 h-6 rounded-full cursor-pointer hover:scale-120 duration-200">
                         <span className="flex justify-center"><FaShoppingCart /></span>
                     </button>
 
-                    <button onClick={toggleTheme} className="transition duration-900 active:rotate-90">{darkMode ? <IoSunnyOutline size={22} /> : <IoMoonOutline size={22} />}</button>
+                    <button onClick={toggleTheme} className="transition duration-900 active:rotate-90">{darkMode ? <IoSunnyOutline size={22} className="dark:text-white" /> : <IoMoonOutline size={22} className="dark:text-white"/>}</button>
 
                 </div>
             </div>

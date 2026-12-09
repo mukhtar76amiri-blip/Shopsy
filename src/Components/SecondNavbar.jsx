@@ -14,10 +14,10 @@ function SecondNavbar() {
     setOpenmenu(!openMenu)
   }
   return (
-    <div>
-      <ul className="hidden md:flex items-center justify-center gap-8 shadow-md py-2">
+    <div className="dark:bg-gray-800 ">
+      <ul className="hidden md:flex items-center justify-center gap-8 shadow-md py-2 dark:text-white">
         {navbarItems.map((item) => (
-          <a href=""><li key={item}>{item}</li></a>
+          <a href=""><li key={item} className="hover:text-amber-400 ">{item}</li></a>
         ))}
 
         {/* Dropdown Parent */}
@@ -35,10 +35,10 @@ function SecondNavbar() {
           {openDropDown &&
             (
               <div className="absolute top-full left-0 pt-2 z-50">
-                <ul className="w-40 border border-gray-200 rounded-lg shadow-md bg-white">
+                <ul className="w-40 border border-gray-200 dark:border-gray-950 rounded-lg shadow-md bg-white dark:bg-gray-800">
                   {dropDown.map((item) => (
                     <a href="">
-                      <li key={item} className="px-2 py-2.5 hover:bg-gray-100 ">
+                      <li key={item} className="px-2 py-2.5 hover:bg-gray-100 dark:hover:bg-gray-700 ">
                         {item}
                       </li>
                     </a>

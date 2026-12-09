@@ -30,7 +30,7 @@ const sliderItems = [
 
 function HeroSlider() {
     return (
-        <div className="w-full h-155 md:h-100 bg-gray-100 shadow-md rounded-2xl ">
+        <div className="w-full h-155 md:h-100 bg-blue-200 shadow-md rounded-2xl dark:bg-gray-500">
 
             <Swiper
                 modules={[Autoplay]}
@@ -56,8 +56,8 @@ function HeroSlider() {
                             </div>
                             {/* Text Content */}
                             <div className="h-1/2 md:flex flex-col justify-center  px-5 space-y-5">
-                                <h1 className="text-2xl  md:text-4xl font-bold">{item.title}</h1>
-                                <p className="text-gray-600">{item.description}</p>
+                                <h1 className="text-2xl  md:text-4xl font-bold dark:text-white">{item.title}</h1>
+                                <p className="text-gray-600 dark:text-white">{item.description}</p>
                                 <button className=" md:w-40 bg-yellow-400 px-6 py-3  font-semibold rounded-full text-white">{item.button}</button>
                             </div>
                         </div>

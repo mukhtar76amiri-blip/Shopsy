@@ -81,7 +81,6 @@ function WinterOff() {
 
     return (
         <div className="flex flex-col md:flex-row justify-center items-center mb-4 md:mb-20">
-
             {/* Image */}
             <motion.div
                 variants={imageVariants}
@@ -97,7 +96,7 @@ function WinterOff() {
                 />
             </motion.div>
 
-            <div className="md:w-1/2 space-y-2 px-7">
+            <div className="md:w-1/2 space-y-2 px-7 dark:text-white">
 
                 {/* Text */}
                 <motion.div
@@ -110,7 +109,7 @@ function WinterOff() {
                         Winter Sale Up to 50% Off
                     </h2>
 
-                    <p className="text-gray-500 text-[13px]">
+                    <p className="text-gray-500 text-[13px] dark:text-gray-300">
                         Discover amazing winter deals with up to 50% off on your favorite products.
                         Enjoy premium quality, fast delivery, and exclusive offers while shopping your favorite styles this season!
                     </p>

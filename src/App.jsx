@@ -8,19 +8,28 @@ import Testimonial from "./Components/Testimonial";
 import TopRated from "./Components/TopRated";
 import TopSelling from "./Components/TopSelling";
 import WinterOff from "./Components/WinterOff";
+import { useState } from "react";
 
 function App() {
+  const [darkMode, setDarkmode] = useState(false);
+
+  function toggleTheme() {
+    setDarkmode(!darkMode)
+  }
+
   return (
-    <div>
-      <Navbar />
-      <SecondNavbar/>
-      <Hero/>
-      <TopSelling/>
-      <TopRated/>
-      <WinterOff/>
-      <Notified/>
-      <Testimonial/>
-      <Footer/>
+    <div className={darkMode ? "dark" : ""}>
+      <div className="dark:bg-gray-800 bg-gray-100">
+        <Navbar darkMode={darkMode} toggleTheme={toggleTheme} />
+        <SecondNavbar />
+        <Hero />
+        <TopSelling />
+        <TopRated />
+        <WinterOff />
+        <Notified />
+        <Testimonial />
+        <Footer />
+      </div>
     </div>
   )
 }

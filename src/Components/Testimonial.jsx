@@ -42,15 +42,15 @@ function Testimonial() {
             {/* Heading */}
             <div className="flex flex-col items-center text-center space-y-2 px-5">
 
-                <p className="text-amber-500 font-semibold">
+                <p className="text-amber-300 font-semibold">
                     What our customers say
                 </p>
 
-                <h1 className="text-3xl font-bold">
+                <h1 className="text-3xl font-bold dark:text-white">
                     Testimonial
                 </h1>
 
-                <p className="text-gray-500 text-sm">
+                <p className="text-gray-500 text-sm dark:text-gray-200">
                     Lorem ipsum dolor, sit amet consectetur adipisicing elit.
                     Perspiciatis delectus architecto error nesciunt.
                 </p>
@@ -79,7 +79,7 @@ function Testimonial() {
                     }}
 
                     autoplay={{
-                        delay: 3000,
+                        delay: 2000,
                         disableOnInteraction: false,
                         pauseOnMouseEnter: true,
                     }}

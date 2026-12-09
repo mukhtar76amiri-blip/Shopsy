@@ -1,6 +1,6 @@
 function TestimonialCard({ item }) {
     return (
-        <div className="relative w-full h-[250px] bg-gray-100 rounded-2xl p-7 shadow-lg">
+        <div className="relative w-full h-[250px] bg-blue-100 rounded-2xl p-7 shadow-lg dark:bg-gray-500">
             {/* Profile Image */}
             <div className="w-20 h-20 rounded-full overflow-hidden mb-5">
                 {item.image ? (
@@ -17,12 +17,12 @@ function TestimonialCard({ item }) {
 
             </div>
             {/* Description */}
-            <p className="relative z-10 text-gray-600 text-[13px]">
+            <p className="relative z-10 text-gray-600 text-[13px] dark:text-gray-100">
                 {item.description}
             </p>
 
             {/* Name */}
-            <h2 className="text-xl font-bold mt-1 text-gray-800">
+            <h2 className="text-xl font-bold mt-1 text-gray-800 dark:text-white">
                 {item.name}
             </h2>
 
