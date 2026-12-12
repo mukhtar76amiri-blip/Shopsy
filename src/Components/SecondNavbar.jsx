@@ -2,8 +2,30 @@ import { useState } from "react";
 import { IoMenu } from "react-icons/io5";
 import { TiArrowSortedDown } from "react-icons/ti";
 import { IoClose } from "react-icons/io5";
+import { Link, NavLink } from "react-router-dom"
 
-const navbarItems = ['Home', 'Top Rated', 'Kids Wear', 'Men Wear', 'Electronics'];
+const navbarItems = [
+  {
+    name: 'Home',
+    path: '/'
+  },
+  {
+    name: 'Top Rated',
+    path: '/topRated'
+  },
+  {
+    name: 'Kids Wear',
+    path: '/kidsWear'
+  },
+  {
+    name: 'Men Wear',
+    path: '/menWear'
+  },
+  {
+    name: 'Electronics',
+    path: '/electronics'
+  },
+]
 const dropDown = ['Trending Books', 'Best Selling', 'Authors'];
 
 function SecondNavbar() {
@@ -17,7 +39,9 @@ function SecondNavbar() {
     <div className="dark:bg-gray-800 ">
       <ul className="hidden md:flex items-center justify-center gap-8 shadow-md py-2 dark:text-white">
         {navbarItems.map((item) => (
-          <a href=""><li key={item} className="hover:text-amber-400 ">{item}</li></a>
+          <NavLink to={item.path} className="hover:text-amber-400">
+            {item.name}
+          </NavLink>
         ))}
 
         {/* Dropdown Parent */}
@@ -59,7 +83,7 @@ function SecondNavbar() {
       {openMenu &&
         (<ul className="absolute z-10 bg-white h-screen w-55 flex flex-col  gap-5 p-3 pl-10">
           {navbarItems.map((item) =>
-            (<a href=""><li key={item}>{item}</li></a>))
+            (<Link><li key={item}>{item}</li></Link>))
           }
         </ul>)
       }

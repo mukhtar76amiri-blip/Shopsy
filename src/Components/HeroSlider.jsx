@@ -30,7 +30,7 @@ const sliderItems = [
 
 function HeroSlider() {
     return (
-        <div className="w-full h-155 md:h-100 bg-blue-200 shadow-md rounded-2xl dark:bg-gray-500">
+        <div className="w-full h-155 md:h-100 bg-blue-200 shadow-md rounded-2xl dark:bg-gray-600">
 
             <Swiper
                 modules={[Autoplay]}

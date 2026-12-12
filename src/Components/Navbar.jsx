@@ -3,10 +3,11 @@ import { FaSearch } from "react-icons/fa";
 import { FaShoppingCart } from "react-icons/fa";
 import { IoSunnyOutline } from "react-icons/io5";
 import { IoMoonOutline } from "react-icons/io5";
+import { NavLink } from "react-router-dom";
 
-function Navbar({darkMode , toggleTheme}) {
+function Navbar({ darkMode, toggleTheme }) {
     const [open, setOpen] = useState(false);
-   
+
     function OpenSearch() {
         setOpen(!open)
     }
@@ -15,9 +16,9 @@ function Navbar({darkMode , toggleTheme}) {
 
             <div className="flex justify-between p-2 md:px-18 bg-blue-300 dark:bg-gray-500">
                 <div className="flex items-center">
-                    <a href="">
+                    <NavLink to="/">
                         <img className="w-10 hover:scale-125 duration-200" src="/logo.svg" alt="logo" />
-                    </a>
+                    </NavLink>
                     <span className="font-bold text-2xl hidden md:block dark:text-white">Shopsy</span>
                 </div>
 
@@ -27,13 +28,12 @@ function Navbar({darkMode , toggleTheme}) {
 
                     <FaSearch onClick={OpenSearch} className="absolute right-28 md:dark:text-white" />
 
-                    {open && (<input type="text" placeholder="Search"  className="md:hidden border-none  rounded-full px-3 py-0.5 pr-10 outline-none bg-white  dark:placeholder-white" />)}
+                    {open && (<input type="text" placeholder="Search" className="md:hidden border-none  rounded-full px-3 py-0.5 pr-10 outline-none bg-white  dark:placeholder-white" />)}
+                    <NavLink to="/cartPage" className="bg-amber-400  w-12 h-6  rounded-full cursor-pointer hover:scale-120 duration-200 flex items-center justify-center">
+                        <span className="flex  justify-center"><FaShoppingCart /></span>
+                    </NavLink>
 
-                    <button onClick={""} className="bg-amber-400  w-12 h-6 rounded-full cursor-pointer hover:scale-120 duration-200">
-                        <span className="flex justify-center"><FaShoppingCart /></span>
-                    </button>
-
-                    <button onClick={toggleTheme} className="transition duration-900 active:rotate-90">{darkMode ? <IoSunnyOutline size={22} className="dark:text-white" /> : <IoMoonOutline size={22} className="dark:text-white"/>}</button>
+                    <button onClick={toggleTheme} className="transition duration-900 active:rotate-90">{darkMode ? <IoSunnyOutline size={22} className="dark:text-white" /> : <IoMoonOutline size={22} className="dark:text-white" />}</button>
 
                 </div>
             </div>
