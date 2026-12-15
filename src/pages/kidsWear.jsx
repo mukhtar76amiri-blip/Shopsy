@@ -1,65 +1,8 @@
 
 import { motion } from "framer-motion";
 import { FaStar, FaShoppingCart } from "react-icons/fa";
+import { products } from "../data/products";
 
-const products = [
-    {
-        id: 1,
-        title: "Kids Summer T-Shirt",
-        price: 15,
-        rating: 4.8,
-        image: "/kids waer.png",
-    },
-    {
-        id: 2,
-        title: "Boys Casual Outfit",
-        price: 25,
-        rating: 4.5,
-        image: "/kids2.png",
-    },
-    {
-        id: 3,
-        title: "Girls Pink Dress",
-        price: 30,
-        rating: 4.9,
-        image: "/kids3.png",
-    },
-    {
-        id: 4,
-        title: "Kids Winter Jacket",
-        price: 35,
-        rating: 4.7,
-        image: "/kids4.png",
-    },
-    {
-        id: 5,
-        title: "Kids Fashion Shoes",
-        price: 20,
-        rating: 4.6,
-        image: "/kids5.png",
-    },
-    {
-        id: 6,
-        title: "Baby Casual Clothes",
-        price: 18,
-        rating: 4.8,
-        image: "/kids6.png",
-    },
-    {
-        id: 7,
-        title: "Kids Hoodie",
-        price: 28,
-        rating: 4.4,
-        image: "/kids7.png",
-    },
-    {
-        id: 8,
-        title: "Kids Fashion Set",
-        price: 32,
-        rating: 4.9,
-        image: "/kids8.png",
-    },
-];
 
 const containerVariants = {
     hidden: {},
@@ -84,7 +27,8 @@ const cardVariants = {
     },
 };
 
-function KidsWear() {
+function KidsWear({handleCart}) {
+    const kidsWear = products.filter((product) => product.category == 'kidsWear')
     return (
         <section className="min-h-screen bg-gray-50 dark:bg-gray-950 py-12 px-5 md:px-10">
 
@@ -94,7 +38,7 @@ function KidsWear() {
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-orange-500 font-semibold uppercase tracking-widest text-sm"
+                    className="text-orange-500 font-semibold uppercase tracking-widest text-[14px]"
                 >
                     Cute & Comfortable
                 </motion.p>
@@ -103,7 +47,7 @@ function KidsWear() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mt-3"
+                    className="text-2xl font-bold md:text-2xl text-gray-800 dark:text-white mt-3"
                 >
                     Kids Wear Collection
                 </motion.h1>
@@ -122,7 +66,7 @@ function KidsWear() {
                 className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"
             >
 
-                {products.map((item) => (
+                {kidsWear.map((item) => (
                     <motion.div
                         key={item.id}
                         variants={cardVariants}
@@ -170,7 +114,7 @@ function KidsWear() {
                             <motion.button
                                 whileHover={{ scale: 1.04 }}
                                 whileTap={{ scale: 0.95 }}
-                                onClick={() => alert(`You ordered ${item.title}`)}
+                                onClick={handleCart}
                                 className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors duration-300"
                             >
                                 <FaShoppingCart />

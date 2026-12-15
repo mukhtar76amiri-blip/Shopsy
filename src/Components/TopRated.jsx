@@ -33,8 +33,8 @@ function TopRated() {
 
     return (
         <div>
-            <div className="ml-23">
-                <p className="text-amber-300 text-[14px] font-semibold">Trending Products</p>
+            <div className="ml-23 mt-5 space-y-2">
+                <p className="text-orange-500 text-[14px] uppercase font-semibold">Trending Products</p>
                 <h1 className="text-2xl font-bold dark:text-white">Top Rated Products</h1>
                 <p className="text-gray-500 text-[14px] dark:text-gray-300">Lorem ipsum dolor sit amet consectetur adipisicing elit.
                     Quos libero, obcaecati reprehenderit,

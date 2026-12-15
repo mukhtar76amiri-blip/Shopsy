@@ -9,28 +9,29 @@ function TopSelling() {
             Image: "/women-t (1).png",
             title: "Women T-Shirt",
             color: "Broun",
-            star: "⭐⭐⭐⭐"
+            star: "⭐⭐⭐⭐",
+            price:"23"
         },
         {
             id: 2,
             Image: "/kids waer.png",
             title: "Kids wear",
             color: "Black",
-            star: "⭐⭐⭐⭐"
+            price:"70"
         },
         {
             id: 3,
             Image: "/t-shirt.png",
             title: "Printed T-Shirt",
             color: "Yellow",
-            star: "⭐⭐⭐⭐"
+            price:"44"
         },
         {
             id: 4,
             Image: "/ft-shirt.png",
             title: "Fashion T-Shirt",
             color: "Sky Blue",
-            star: "⭐⭐⭐⭐"
+            price:"56"
         }
     ]
   const imageVariants = {
@@ -50,7 +51,7 @@ function TopSelling() {
     return (
         <div>
             <div className="h-27 flex items-center flex-col space-y-2 mt-7 px-8">
-                <p className="text-amber-300 font-bold">Top Selling Products For You</p>
+                <p className="text-orange-500 font-bold">Top Selling Products For You</p>
                 <h1 className="text-2xl font-bold dark:text-white">Top Selling Products</h1>
                 <p className="text-gray-500 dark:text-gray-300">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
             </div>
@@ -65,7 +66,7 @@ function TopSelling() {
                     {topProductsInfo.map((item) => (
                         <Card key={item.id} item={item} />
                     ))}
-                    <button className="w-40 h-10 rounded-lg mt-4 justify-self-center col-span-full bg-yellow-400">
+                    <button className="w-40 h-10 rounded-lg mt-4 justify-self-center col-span-full bg-orange-500">
                         <span className="font-semibold text-white">View All Products</span>
                     </button>
                 </div>

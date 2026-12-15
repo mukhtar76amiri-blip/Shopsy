@@ -80,7 +80,7 @@ function WinterOff() {
     };
 
     return (
-        <div className="flex flex-col md:flex-row justify-center items-center mb-4 md:mb-20">
+        <div className="flex flex-col md:flex-row justify-center items-center mb-4 md:mb-20 mt-20">
             {/* Image */}
             <motion.div
                 variants={imageVariants}

@@ -1,65 +1,7 @@
 
 import { motion } from "framer-motion";
 import { FaStar, FaShoppingCart } from "react-icons/fa";
-
-const products = [
-    {
-        id: 1,
-        title: "Men Casual T-Shirt",
-        price: 25,
-        rating: 4.8,
-        image: "/men1.png",
-    },
-    {
-        id: 2,
-        title: "Classic Men Jacket",
-        price: 65,
-        rating: 4.5,
-        image: "/men2.png",
-    },
-    {
-        id: 3,
-        title: "Men Formal Shirt",
-        price: 35,
-        rating: 4.9,
-        image: "/men3.png",
-    },
-    {
-        id: 4,
-        title: "Men Denim Jeans",
-        price: 45,
-        rating: 4.7,
-        image: "/men4.png",
-    },
-    {
-        id: 5,
-        title: "Men Sports Shoes",
-        price: 55,
-        rating: 4.6,
-        image: "/men5.png",
-    },
-    {
-        id: 6,
-        title: "Men Hoodie",
-        price: 40,
-        rating: 4.8,
-        image: "/men6.png",
-    },
-    {
-        id: 7,
-        title: "Men Casual Outfit",
-        price: 50,
-        rating: 4.4,
-        image: "/men7.png",
-    },
-    {
-        id: 8,
-        title: "Men Winter Coat",
-        price: 85,
-        rating: 4.9,
-        image: "/men8.png",
-    },
-];
+import { products } from "../data/products";
 
 const containerVariants = {
     hidden: {},
@@ -85,7 +27,8 @@ const cardVariants = {
     },
 };
 
-function MenWear() {
+function MenWear({handleCart}) {
+    const menWear = products.filter(product => product.category == 'menWear')
     return (
         <section className="min-h-screen bg-gray-50 dark:bg-gray-950 py-12 px-5 md:px-10">
 
@@ -104,7 +47,7 @@ function MenWear() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mt-3"
+                    className="text-2xl font-bold md:text-2xl text-gray-800 dark:text-white mt-3"
                 >
                     Men Wear Collection
                 </motion.h1>
@@ -123,7 +66,7 @@ function MenWear() {
                 className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"
             >
 
-                {products.map((item) => (
+                {menWear.map((item) => (
                     <motion.div
                         key={item.id}
                         variants={cardVariants}
@@ -175,7 +118,7 @@ function MenWear() {
                             <motion.button
                                 whileHover={{ scale: 1.04 }}
                                 whileTap={{ scale: 0.95 }}
-                                onClick={() => alert(`You ordered ${item.title}`)}
+                                onClick={handleCart}
                                 className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors duration-300"
                             >
                                 <FaShoppingCart />

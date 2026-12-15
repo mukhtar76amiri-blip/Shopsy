@@ -1,65 +1,7 @@
 
 import { motion } from "framer-motion";
 import { FaStar, FaShoppingCart } from "react-icons/fa";
-
-const products = [
-  {
-    id: 1,
-    title: "Wireless Headphones",
-    price: 89,
-    rating: 4.8,
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
-  },
-  {
-    id: 2,
-    title: "Smart Watch Series 9",
-    price: 129,
-    rating: 4.5,
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
-  },
-  {
-    id: 3,
-    title: "Premium Camera",
-    price: 499,
-    rating: 4.9,
-    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600",
-  },
-  {
-    id: 4,
-    title: "Modern Smartphone",
-    price: 699,
-    rating: 4.7,
-    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600",
-  },
-  {
-    id: 5,
-    title: "Gaming Headphones",
-    price: 149,
-    rating: 4.6,
-    image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600",
-  },
-  {
-    id: 6,
-    title: "Digital Smart Watch",
-    price: 199,
-    rating: 4.8,
-    image: "https://images.unsplash.com/photo-1544117519-31a4b719223d?w=600",
-  },
-  {
-    id: 7,
-    title: "Professional Camera",
-    price: 899,
-    rating: 4.9,
-    image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600",
-  },
-  {
-    id: 8,
-    title: "Wireless Speaker",
-    price: 79,
-    rating: 4.4,
-    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
-  },
-];
+import { products } from "../data/products";
 
 const containerVariants = {
   hidden: {},
@@ -85,7 +27,8 @@ const cardVariants = {
   },
 };
 
-function Electronics() {
+function Electronics({handleCart}) {
+  const electronics = products.filter(product => product.category == 'electronics')
   return (
     <section className="bg-gray-50 dark:bg-gray-950 min-h-screen py-12 px-5 md:px-10">
 
@@ -103,7 +46,7 @@ function Electronics() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-3xl md:text-5xl font-bold text-gray-800 dark:text-white mt-3"
+          className="text-2xl  md:text-2xl font-bold text-gray-800 dark:text-white mt-3"
         >
           Explore Electronics
         </motion.h1>
@@ -121,7 +64,7 @@ function Electronics() {
         animate="visible"
         className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"
       >
-        {products.map((product) => (
+        {electronics.map((product) => (
           <motion.div
             key={product.id}
             variants={cardVariants}
@@ -181,7 +124,7 @@ function Electronics() {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.95 }}
                 className="w-full mt-3 bg-orange-500 hover:bg-orange-600 text-white py-2 text-sm rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors duration-300"
-                onClick={() => alert(`You ordered ${product.title}`)}
+                onClick={() => handleCart(product)}
               >
                 <FaShoppingCart />
                 Order Now

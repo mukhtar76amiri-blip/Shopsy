@@ -42,7 +42,7 @@ function Testimonial() {
             {/* Heading */}
             <div className="flex flex-col items-center text-center space-y-2 px-5">
 
-                <p className="text-amber-300 font-semibold">
+                <p className="text-orange-500 font-semibold">
                     What our customers say
                 </p>
 

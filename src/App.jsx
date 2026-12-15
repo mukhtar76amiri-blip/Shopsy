@@ -11,16 +11,26 @@ import Testimonial from "./Components/Testimonial";
 import TopRated from "./Components/TopRated";
 import TopSelling from "./Components/TopSelling";
 import WinterOff from "./Components/WinterOff";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import CartPage from "./pages/CartPage";
 
 function App() {
-  const [darkMode, setDarkmode] = useState(false);
+  const [darkMode, setDarkmode] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme === "dark";
+  });
+  useEffect(() => {
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
 
   function toggleTheme() {
     setDarkmode(!darkMode)
   }
 
+  const [cart, setCart] = useState([]);
+  function handleCart(product) {
+    setCart(prev => [...prev, { product, quantity: 1 }])
+  }
   return (
     <div className={darkMode ? "dark" : ""}>
       <div className="dark:bg-gray-950 bg-gray-100">
@@ -38,10 +48,10 @@ function App() {
           } />
 
           <Route path="/topRated" element={<TopRated />} />
-          <Route path="/kidsWear" element={<KidsWear />} />
-          <Route path="/menWear" element={<MenWear />} />
-          <Route path="/electronics" element={<Electronics />} />
-          <Route path="/cartPage" element={<CartPage />} />
+          <Route path="/kidsWear" element={<KidsWear  handleCart={handleCart}/>} />
+          <Route path="/menWear" element={<MenWear  handleCart={handleCart}/>} />
+          <Route path="/electronics" element={<Electronics handleCart={handleCart} />} />
+          <Route path="/cartPage" element={<CartPage cart={cart} setCart={setCart} />} />
         </Routes>
       </div>
     </div>
