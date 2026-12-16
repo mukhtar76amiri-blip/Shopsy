@@ -53,7 +53,7 @@ function App() {
           <Route path="/menWear" element={<MenWear  handleCart={handleCart}/>} />
           <Route path="/electronics" element={<Electronics handleCart={handleCart} />} />
           <Route path="/cartPage" element={<CartPage cart={cart} setCart={setCart} />} />
-          <Route path="/detailOffSearched" element={<DetailsOffSearched/>}/>
+          <Route path="/detailOffSearched/:id"element={<DetailsOffSearched />}/>
         </Routes>
       </div>
     </div>
