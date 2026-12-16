@@ -64,7 +64,7 @@ export const products = [
         category: 'kidsWear'
     },
     {
-        id: 1,
+        id: 9,
         title: "Men Casual T-Shirt",
         price: 25,
         rating: 4.8,
@@ -72,7 +72,7 @@ export const products = [
         category: 'menWear'
     },
     {
-        id: 2,
+        id: 10,
         title: "Classic Men Jacket",
         price: 65,
         rating: 4.5,
@@ -80,7 +80,7 @@ export const products = [
         category: 'menWear'
     },
     {
-        id: 3,
+        id: 11,
         title: "Men Formal Shirt",
         price: 35,
         rating: 4.9,
@@ -88,7 +88,7 @@ export const products = [
         category: 'menWear'
     },
     {
-        id: 4,
+        id: 12,
         title: "Men Denim Jeans",
         price: 45,
         rating: 4.7,
@@ -96,7 +96,7 @@ export const products = [
         category: 'menWear'
     },
     {
-        id: 5,
+        id: 13,
         title: "Men Sports Shoes",
         price: 55,
         rating: 4.6,
@@ -104,7 +104,7 @@ export const products = [
         category: 'menWear'
     },
     {
-        id: 6,
+        id: 14,
         title: "Men Hoodie",
         price: 40,
         rating: 4.8,
@@ -112,7 +112,7 @@ export const products = [
         category: 'menWear'
     },
     {
-        id: 7,
+        id: 15,
         title: "Men Casual Outfit",
         price: 50,
         rating: 4.4,
@@ -120,7 +120,7 @@ export const products = [
         category: 'menWear'
     },
     {
-        id: 8,
+        id: 16,
         title: "Men Winter Coat",
         price: 85,
         rating: 4.9,
@@ -128,7 +128,7 @@ export const products = [
         category: 'menWear'
     },
     {
-    id: 1,
+    id: 17,
     title: "Wireless Headphones",
     price: 89,
     rating: 4.8,
@@ -136,7 +136,7 @@ export const products = [
     category: 'electronics'
   },
   {
-    id: 2,
+    id: 18,
     title: "Smart Watch Series 9",
     price: 129,
     rating: 4.5,
@@ -144,7 +144,7 @@ export const products = [
     category: 'electronics'
   },
   {
-    id: 3,
+    id: 19,
     title: "Premium Camera",
     price: 499,
     rating: 4.9,
@@ -152,7 +152,7 @@ export const products = [
     category: 'electronics'
   },
   {
-    id: 4,
+    id: 20,
     title: "Modern Smartphone",
     price: 699,
     rating: 4.7,
@@ -160,7 +160,7 @@ export const products = [
     category: 'electronics'
   },
   {
-    id: 5,
+    id: 21,
     title: "Gaming Headphones",
     price: 149,
     rating: 4.6,
@@ -168,7 +168,7 @@ export const products = [
     category: 'electronics'
   },
   {
-    id: 6,
+    id: 22,
     title: "Digital Smart Watch",
     price: 199,
     rating: 4.8,
@@ -176,7 +176,7 @@ export const products = [
     category: 'electronics'
   },
   {
-    id: 7,
+    id: 23,
     title: "Professional Camera",
     price: 899,
     rating: 4.9,
@@ -184,7 +184,7 @@ export const products = [
     category: 'electronics'
   },
   {
-    id: 8,
+    id: 24,
     title: "Wireless Speaker",
     price: 79,
     rating: 4.4,
