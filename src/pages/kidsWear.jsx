@@ -1,8 +1,13 @@
 
 import { motion } from "framer-motion";
-import { FaStar, FaShoppingCart } from "react-icons/fa";
+import {
+    FaStar,
+    FaShoppingCart,
+    FaChild,
+    FaArrowRight
+} from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { products } from "../data/products";
-
 
 const containerVariants = {
     hidden: {},
@@ -23,109 +28,199 @@ const cardVariants = {
         y: 0,
         transition: {
             duration: 0.5,
+            ease: "easeOut",
         },
     },
 };
 
-function KidsWear({handleCart}) {
-    const kidsWear = products.filter((product) => product.category == 'kidsWear')
+function KidsWear({ handleCart }) {
+
+    const kidsWear = products.filter(
+        product => product.category === "kidsWear"
+    );
+
     return (
-        <section className="min-h-screen bg-gray-50 dark:bg-gray-950 py-12 px-5 md:px-10">
+        <section className="min-h-screen bg-[#F8F9FF] px-4 py-12 dark:bg-[#080D1B] sm:px-8">
 
-            {/* Heading */}
-            <div className="max-w-6xl mx-auto text-center mb-10">
+            <div className="mx-auto max-w-7xl">
 
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-orange-500 font-semibold uppercase tracking-widest text-[14px]"
-                >
-                    Cute & Comfortable
-                </motion.p>
+                {/* Heading */}
+                <div className="mb-12 text-center">
 
-                <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-2xl font-bold md:text-2xl text-gray-800 dark:text-white mt-3"
-                >
-                    Kids Wear Collection
-                </motion.h1>
+                    <motion.span
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="inline-block rounded-full bg-fuchsia-100 px-4 py-2 text-xs font-bold uppercase tracking-widest text-fuchsia-700 dark:bg-fuchsia-900/30 dark:text-fuchsia-300"
+                    >
+                        Cute & Comfortable
+                    </motion.span>
 
-                <p className="text-gray-500 dark:text-gray-400 text-sm mt-3">
-                    Discover comfortable and stylish clothes for your little ones.
-                </p>
+                    <motion.h1
+                        initial={{ opacity: 0, y: 25 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        className="mt-5 text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl"
+                    >
+                        Kids Wear <span className="text-violet-600 dark:text-violet-400">Collection</span>
+                    </motion.h1>
+
+                    <motion.p
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7 }}
+                        className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-500 dark:text-slate-400"
+                    >
+                        Discover comfortable, colorful and stylish clothes
+                        for your little ones.
+                    </motion.p>
+
+                    <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-500" />
+
+                </div>
+
+                {/* Collection Info */}
+                <div className="mb-7 flex items-center justify-between">
+
+                    <div>
+                        <h2 className="text-lg font-bold text-slate-800 dark:text-white">
+                            Kids Collection
+                        </h2>
+
+                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                            {kidsWear.length} products available
+                        </p>
+                    </div>
+
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-100 text-fuchsia-600 dark:bg-fuchsia-900/30 dark:text-fuchsia-400">
+                        <FaChild size={19} />
+                    </div>
+
+                </div>
+
+                {/* Products Grid */}
+                {kidsWear.length > 0 ? (
+
+                    <motion.div
+                        variants={containerVariants}
+                        initial="hidden"
+                        animate="visible"
+                        className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5"
+                    >
+
+                        {kidsWear.map((item) => (
+
+                            <motion.div
+                                key={item.id}
+                                variants={cardVariants}
+                                whileHover={{ y: -7 }}
+                                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-fuchsia-300 hover:shadow-xl hover:shadow-fuchsia-500/10 dark:border-slate-700 dark:bg-[#1E293B] dark:hover:border-fuchsia-500"
+                            >
+
+                                {/* Product Image */}
+                                <div className="relative flex h-36 items-center justify-center overflow-hidden bg-gradient-to-br from-fuchsia-50 to-violet-50 p-4 dark:from-slate-800 dark:to-slate-800 sm:h-44">
+
+                                    <span className="absolute left-3 top-3 z-10 rounded-full bg-fuchsia-600 px-2.5 py-1 text-[9px] font-bold text-white">
+                                        Kids Wear
+                                    </span>
+
+                                    <motion.img
+                                        src={item.image}
+                                        alt={item.title}
+                                        whileHover={{ scale: 1.12 }}
+                                        transition={{ duration: 0.4 }}
+                                        className="h-full w-full object-contain"
+                                    />
+
+                                </div>
+
+                                {/* Product Details */}
+                                <div className="p-3 sm:p-4">
+
+                                    <h2 className="truncate text-sm font-bold text-slate-800 dark:text-white sm:text-base">
+                                        {item.title}
+                                    </h2>
+
+                                    {/* Rating */}
+                                    <div className="mt-2 flex items-center gap-1">
+
+                                        {[1, 2, 3, 4, 5].map((star) => (
+                                            <FaStar
+                                                key={star}
+                                                className={`text-[10px] ${
+                                                    star <= Math.round(item.rating)
+                                                        ? "text-amber-400"
+                                                        : "text-slate-300 dark:text-slate-600"
+                                                }`}
+                                            />
+                                        ))}
+
+                                        <span className="ml-1 text-[10px] text-slate-500 dark:text-slate-400">
+                                            ({item.rating})
+                                        </span>
+
+                                    </div>
+
+                                    {/* Price */}
+                                    <div className="mt-3 flex items-center justify-between gap-1">
+
+                                        <span className="text-base font-extrabold text-violet-600 dark:text-violet-400 sm:text-lg">
+                                            ${item.price}
+                                        </span>
+
+                                        <span className="text-[9px] font-semibold text-emerald-500 sm:text-[10px]">
+                                            In Stock
+                                        </span>
+
+                                    </div>
+
+                                    {/* Order Button */}
+                                    <motion.button
+                                        whileHover={{ scale: 1.03 }}
+                                        whileTap={{ scale: 0.95 }}
+                                        onClick={() => handleCart(item)}
+                                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-2.5 text-xs font-bold text-white shadow-md shadow-violet-500/20 transition hover:shadow-violet-500/40 sm:text-sm"
+                                    >
+                                        <FaShoppingCart size={12} />
+                                        Order Now
+                                    </motion.button>
+
+                                </div>
+
+                            </motion.div>
+
+                        ))}
+
+                    </motion.div>
+
+                ) : (
+
+                    /* Empty Products */
+                    <div className="flex min-h-[300px] flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white text-center dark:border-slate-800 dark:bg-[#1E293B]">
+
+                        <FaChild className="text-5xl text-fuchsia-400" />
+
+                        <h2 className="mt-5 text-xl font-bold text-slate-800 dark:text-white">
+                            No Kids Wear Found
+                        </h2>
+
+                        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                            There are currently no products in this category.
+                        </p>
+
+                        <Link
+                            to="/"
+                            className="mt-5 flex items-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-700"
+                        >
+                            Explore Products
+                            <FaArrowRight size={12} />
+                        </Link>
+
+                    </div>
+
+                )}
 
             </div>
 
-            {/* Products Grid */}
-            <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"
-            >
-
-                {kidsWear.map((item) => (
-                    <motion.div
-                        key={item.id}
-                        variants={cardVariants}
-                        whileHover={{ y: -7 }}
-                        className="bg-white dark:bg-gray-800 shadow-md hover:shadow-xl rounded-xl overflow-hidden transition-shadow duration-300"
-                    >
-
-                        {/* Image */}
-                        <div className="h-36 sm:h-40 bg-gray-100 dark:bg-gray-700 p-3 overflow-hidden">
-                            <motion.img
-                                src={item.image}
-                                alt={item.title}
-                                whileHover={{ scale: 1.1 }}
-                                transition={{ duration: 0.3 }}
-                                className="w-full h-full object-contain"
-                            />
-                        </div>
-
-                        {/* Details */}
-                        <div className="p-3 space-y-2">
-
-                            <h2 className="text-sm font-bold text-gray-800 dark:text-white truncate">
-                                {item.title}
-                            </h2>
-
-                            {/* Rating */}
-                            <div className="flex items-center gap-1">
-                                <div className="flex text-yellow-400 text-xs">
-                                    {[1, 2, 3, 4, 5].map((star) => (
-                                        <FaStar key={star} />
-                                    ))}
-                                </div>
-
-                                <span className="text-xs text-gray-500 dark:text-gray-300">
-                                    {item.rating}
-                                </span>
-                            </div>
-
-                            {/* Price */}
-                            <p className="text-lg font-bold text-orange-500">
-                                ${item.price}
-                            </p>
-
-                            {/* Order Button */}
-                            <motion.button
-                                whileHover={{ scale: 1.04 }}
-                                whileTap={{ scale: 0.95 }}
-                                onClick={() => handleCart(item)}
-                                className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors duration-300"
-                            >
-                                <FaShoppingCart />
-                                Order Now
-                            </motion.button>
-
-                        </div>
-                    </motion.div>
-                ))}
-
-            </motion.div>
         </section>
     );
 }

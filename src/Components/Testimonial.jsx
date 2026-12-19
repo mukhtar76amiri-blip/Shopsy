@@ -37,75 +37,99 @@ function Testimonial() {
     ];
 
     return (
-        <div className="w-full py-15">
+        <section className="w-full py-16 px-4 sm:px-6 lg:px-10 bg-slate-50 dark:bg-[#080D1B] transition-colors duration-500">
 
-            {/* Heading */}
-            <div className="flex flex-col items-center text-center space-y-2 px-5">
+            <div className="max-w-[1400px] mx-auto">
 
-                <p className="text-orange-500 font-semibold">
-                    What our customers say
-                </p>
+                {/* Heading */}
+                <div className="flex flex-col items-center text-center gap-3 mb-12">
 
-                <h1 className="text-3xl font-bold dark:text-white">
-                    Testimonial
-                </h1>
+                    <p className="text-violet-600 dark:text-violet-400 font-bold text-sm uppercase tracking-widest">
+                        What Our Customers Say
+                    </p>
 
-                <p className="text-gray-500 text-sm dark:text-gray-200">
-                    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                    Perspiciatis delectus architecto error nesciunt.
-                </p>
+                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        Customer Testimonials
+                    </h1>
+
+                    <p className="max-w-2xl text-sm text-slate-500 dark:text-gray-300 leading-7">
+                        Discover what our happy customers say about their
+                        shopping experience and the quality of our products.
+                    </p>
+
+                    <div className="w-20 h-1 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-500 mt-1" />
+
+                </div>
+
+                {/* Swiper */}
+                <div className="w-full max-w-7xl mx-auto px-2 sm:px-4">
+
+                    <Swiper
+                        modules={[Autoplay, Pagination]}
+
+                        slidesPerView={1}
+                        spaceBetween={20}
+
+                        breakpoints={{
+                            640: {
+                                slidesPerView: 2,
+                                spaceBetween: 25,
+                            },
+
+                            1024: {
+                                slidesPerView: 3,
+                                spaceBetween: 30,
+                            },
+                        }}
+
+                        autoplay={{
+                            delay: 2500,
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: true,
+                        }}
+
+                        pagination={{
+                            clickable: true,
+                        }}
+
+                        loop={true}
+                        speed={800}
+
+                        className="testimonial-swiper !pb-14"
+                    >
+
+                        {TestCard.map((item) => (
+                            <SwiperSlide key={item.id} className="h-auto">
+                                <TestimonialCard item={item} />
+                            </SwiperSlide>
+                        ))}
+
+                    </Swiper>
+
+                </div>
 
             </div>
 
-            {/* Main Swiper Container */}
-            <div className="w-full max-w-7xl mx-auto px-6 md:px-10 my-10">
+            {/* Pagination Styling */}
+            <style>
+                {`
+                    .testimonial-swiper .swiper-pagination-bullet {
+                        background: #8b5cf6;
+                        opacity: 0.35;
+                        width: 8px;
+                        height: 8px;
+                        transition: all 0.3s ease;
+                    }
 
-                <Swiper
-                    modules={[Autoplay, Pagination]}
+                    .testimonial-swiper .swiper-pagination-bullet-active {
+                        opacity: 1;
+                        width: 24px;
+                        border-radius: 10px;
+                    }
+                `}
+            </style>
 
-                    slidesPerView={1}
-                    spaceBetween={25}
-
-                    breakpoints={{
-                        640: {
-                            slidesPerView: 2,
-                            spaceBetween: 25,
-                        },
-
-                        1024: {
-                            slidesPerView: 3,
-                            spaceBetween: 35,
-                        },
-                    }}
-
-                    autoplay={{
-                        delay: 2000,
-                        disableOnInteraction: false,
-                        pauseOnMouseEnter: true,
-                    }}
-
-                    pagination={{
-                        clickable: true,
-                    }}
-
-                    loop={true}
-                    speed={800}
-
-                    className="testimonial-swiper"
-                >
-
-                    {/* Cards */}
-                    {TestCard.map((item) => (
-                        <SwiperSlide key={item.id}>
-                            <TestimonialCard item={item} />
-                        </SwiperSlide>
-                    ))}
-
-                </Swiper>
-
-            </div>
-
-        </div>
+        </section>
     );
 }
 
