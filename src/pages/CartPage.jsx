@@ -41,7 +41,7 @@ function CartPage({cart, setCart}) {
   
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-950 p-5 md:p-10">
+    <div className="md:h-127 h-screen bg-gray-100 dark:bg-gray-950 p-5 md:p-10">
 
       <h1 className="text-3xl font-bold mb-8 dark:text-white">
         Shopping Cart

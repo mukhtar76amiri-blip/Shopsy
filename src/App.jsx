@@ -30,7 +30,21 @@ function App() {
 
   const [cart, setCart] = useState([]);
   function handleCart(product) {
-    setCart(prev => [...prev, { product, quantity: 1 }])
+    setCart(prev => {
+      const existingProduct = prev.find(
+        item => item.id === product.id
+      );
+
+      if (existingProduct) {
+        return prev.map(item =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [...prev, { ...product, quantity: 1 }];
+    });
   }
   return (
     <div className={darkMode ? "dark" : ""}>
@@ -49,11 +63,11 @@ function App() {
           } />
 
           <Route path="/topRated" element={<TopRated />} />
-          <Route path="/kidsWear" element={<KidsWear  handleCart={handleCart}/>} />
-          <Route path="/menWear" element={<MenWear  handleCart={handleCart}/>} />
+          <Route path="/kidsWear" element={<KidsWear handleCart={handleCart} />} />
+          <Route path="/menWear" element={<MenWear handleCart={handleCart} />} />
           <Route path="/electronics" element={<Electronics handleCart={handleCart} />} />
           <Route path="/cartPage" element={<CartPage cart={cart} setCart={setCart} />} />
-          <Route path="/detailOffSearched/:id"element={<DetailsOffSearched />}/>
+          <Route path="/detailOffSearched/:id" element={<DetailsOffSearched />} />
         </Routes>
       </div>
     </div>

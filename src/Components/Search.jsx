@@ -16,7 +16,6 @@ function Search() {
 
     }
     
-
     function OpenSearch() {
         setOpen(!open)
     }

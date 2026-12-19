@@ -114,7 +114,7 @@ function KidsWear({handleCart}) {
                             <motion.button
                                 whileHover={{ scale: 1.04 }}
                                 whileTap={{ scale: 0.95 }}
-                                onClick={handleCart}
+                                onClick={() => handleCart(item)}
                                 className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors duration-300"
                             >
                                 <FaShoppingCart />
