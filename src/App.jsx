@@ -18,6 +18,9 @@ import CartPage from "./pages/CartPage";
 import DetailsOffSearched from "./pages/DetailsOffSearched.jsx";
 import ProtectedRoutes from "./Components/ProtectedRoutes.jsx";
 import Login from "./pages/Login.jsx";
+import AdminLayout from "./Admin/AdminLeyout.jsx";
+import Dashboard from "./Admin/Dashboard.jsx";
+
 
 function App() {
   const [popup, setPopup] = useState(false);
@@ -157,7 +160,7 @@ function App() {
 
           <Route
             path="/electronics"
-            element={<Electronics handleCart={handleCart} />}
+            element={<Electronics handleCart={handleCart} isLogin={isLogin} />}
           />
 
           <Route
@@ -178,6 +181,9 @@ function App() {
             path="/login"
             element={<Login handleLogin={handleLogin} />}
           />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Dashboard/>} />
+          </Route>
         </Routes>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { FaStar, FaShoppingCart, FaLaptop, FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { products } from "../data/products";
+import { useNavigate } from "react-router-dom";
 
 const containerVariants = {
     hidden: {},
@@ -28,8 +29,8 @@ const cardVariants = {
     },
 };
 
-function Electronics({ handleCart }) {
-
+function Electronics({ handleCart, isLogin }) {
+    const navigate = useNavigate();
     const electronics = products.filter(
         product => product.category === "electronics"
     );
@@ -141,11 +142,10 @@ function Electronics({ handleCart }) {
                                         {[1, 2, 3, 4, 5].map((star) => (
                                             <FaStar
                                                 key={star}
-                                                className={`text-[10px] ${
-                                                    star <= Math.round(product.rating)
+                                                className={`text-[10px] ${star <= Math.round(product.rating)
                                                         ? "text-amber-400"
                                                         : "text-slate-300 dark:text-slate-600"
-                                                }`}
+                                                    }`}
                                             />
                                         ))}
 
@@ -172,7 +172,7 @@ function Electronics({ handleCart }) {
                                     <motion.button
                                         whileHover={{ scale: 1.03 }}
                                         whileTap={{ scale: 0.95 }}
-                                        onClick={() => handleCart(product)}
+                                        onClick={() => { if (isLogin) { handleCart(product); } else { navigate("/login"); } }}
                                         className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-2.5 text-xs font-bold text-white shadow-md shadow-violet-500/20 transition hover:shadow-violet-500/40 sm:text-sm"
                                     >
                                         <FaShoppingCart size={12} />
