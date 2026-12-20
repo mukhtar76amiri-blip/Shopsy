@@ -29,7 +29,7 @@ function Footer() {
                         <Link to="/" className="flex items-center gap-2 w-fit">
                             <img
                                 className="w-12"
-                                src="/logo.svg"
+                                src="/logo.png"
                                 alt="Shopsy Logo"
                             />
 

@@ -7,7 +7,6 @@ function TopRated() {
         {
             id: 1,
             Image: "/top.png",
-            star: "⭐⭐⭐⭐",
             title: "Casual Wear",
             description: "Discover stylish casual wear with a modern and comfortable design.",
             button: "Order Now"
@@ -15,7 +14,6 @@ function TopRated() {
         {
             id: 2,
             Image: "/top2.png",
-            star: "⭐⭐⭐⭐",
             title: "Printed Shirt",
             description: "Upgrade your style with our premium printed shirt collection.",
             button: "Order Now"
@@ -23,7 +21,6 @@ function TopRated() {
         {
             id: 3,
             Image: "/top3.png",
-            star: "⭐⭐⭐⭐",
             title: "Women Shirt",
             description: "Explore elegant shirts designed for comfort and everyday fashion.",
             button: "Order Now"

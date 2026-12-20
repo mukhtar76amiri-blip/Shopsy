@@ -5,7 +5,7 @@ import { FiUser } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
 import Search from "./Search";
 
-function Navbar({ darkMode, toggleTheme }) {
+function Navbar({ darkMode, toggleTheme, isLogin, handleLogout }) {
     return (
         <header className="sticky top-0 z-50 w-full border-b border-violet-100/70 dark:border-white/10 bg-white/85 dark:bg-[#0B1020]/90 backdrop-blur-xl transition-colors duration-500">
 
@@ -56,12 +56,21 @@ function Navbar({ darkMode, toggleTheme }) {
                     </NavLink>
 
                     {/* User Icon */}
-                    <button
-                        aria-label="User profile"
-                        className="hidden sm:flex w-10 h-10 items-center justify-center rounded-full bg-slate-100 dark:bg-[#1B2540] text-slate-700 dark:text-white hover:bg-violet-100 dark:hover:bg-violet-900/40 transition-all duration-300"
-                    >
-                        <FiUser size={21} />
-                    </button>
+                    {isLogin ? (
+                        <button
+                            onClick={handleLogout}
+                            className="px-4 py-2 rounded-full bg-red-500 text-white hover:bg-red-600 transition"
+                        >
+                            Logout
+                        </button>
+                    ) : (
+                        <NavLink
+                            to="/login"
+                            className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-[#1B2540] text-slate-700 dark:text-white"
+                        >
+                            <FiUser size={21} />
+                        </NavLink>
+                    )}
 
                 </div>
             </div>

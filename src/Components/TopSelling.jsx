@@ -9,7 +9,6 @@ function TopSelling() {
             Image: "/women-t (1).png",
             title: "Women T-Shirt",
             color: "Broun",
-            star: "⭐⭐⭐⭐",
             price: "23"
         },
         {

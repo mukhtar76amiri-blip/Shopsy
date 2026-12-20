@@ -1,5 +1,8 @@
 
 import { Route, Routes } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
 import Electronics from "./pages/Electronics";
 import Footer from "./Components/Footer";
 import Hero from "./Components/Hero";
@@ -11,13 +14,14 @@ import Testimonial from "./Components/Testimonial";
 import TopRated from "./Components/TopRated";
 import TopSelling from "./Components/TopSelling";
 import WinterOff from "./Components/WinterOff";
-import { useState, useEffect } from "react";
 import CartPage from "./pages/CartPage";
 import DetailsOffSearched from "./pages/DetailsOffSearched.jsx";
-import { motion, AnimatePresence } from "framer-motion";
+import ProtectedRoutes from "./Components/ProtectedRoutes.jsx";
+import Login from "./pages/Login.jsx";
 
 function App() {
   const [popup, setPopup] = useState(false);
+
   useEffect(() => {
     if (popup) {
       const timer = setTimeout(() => {
@@ -28,26 +32,31 @@ function App() {
     }
   }, [popup]);
 
+  // Dark Mode
   const [darkMode, setDarkmode] = useState(() => {
     const savedTheme = localStorage.getItem("theme");
     return savedTheme === "dark";
   });
+
   useEffect(() => {
     localStorage.setItem("theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
   function toggleTheme() {
-    setDarkmode(!darkMode)
+    setDarkmode((prev) => !prev);
   }
+
+  // Cart
   const [cart, setCart] = useState([]);
+
   function handleCart(product) {
-    setCart(prev => {
+    setCart((prev) => {
       const existingProduct = prev.find(
-        item => item.id === product.id
+        (item) => item.id === product.id
       );
 
       if (existingProduct) {
-        return prev.map(item =>
+        return prev.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
             : item
@@ -59,63 +68,120 @@ function App() {
 
     setPopup(true);
   }
+
+  // Authentication
+  const [isLogin, setIsLogin] = useState(false);
+
+  function handleLogin() {
+    setIsLogin(true);
+  }
+
+  function handleLogout() {
+    setIsLogin(false);
+  }
+
   return (
     <div className={darkMode ? "dark" : ""}>
-      <div className="dark:bg-gray-950 bg-gray-100">
-        <Navbar darkMode={darkMode} toggleTheme={toggleTheme} />
+      <div className="min-h-screen bg-[#F8F9FF] dark:bg-[#080D1B] transition-colors duration-300">
+
+        <Navbar
+          darkMode={darkMode}
+          toggleTheme={toggleTheme}
+          isLogin={isLogin}
+          handleLogout={handleLogout}
+        />
+
         <SecondNavbar />
+
+        {/* Success Popup */}
         <AnimatePresence>
           {popup && (
             <motion.div
               initial={{ opacity: 0, y: -30, scale: 0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -30, scale: 0.8 }}
-              className="fixed top-25 right-5 z-50 bg-white dark:bg-gray-800 shadow-xl rounded-xl p-5 flex items-center gap-3"
+              transition={{ duration: 0.3 }}
+              className="fixed top-25 right-5 z-50 flex items-center gap-3 rounded-2xl border border-purple-100 dark:border-gray-700 bg-white dark:bg-[#1E293B] p-5 shadow-xl shadow-purple-500/10"
             >
-              <div className="bg-green-100 text-green-600 rounded-full p-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-purple-100 text-[#6D28D9] dark:bg-purple-900/40 dark:text-[#C084FC] text-xl font-bold">
                 ✓
               </div>
 
               <div>
-                <h2 className="font-bold text-gray-800 dark:text-white">
+                <h2 className="font-bold text-gray-900 dark:text-white">
                   Successfully Added!
                 </h2>
 
-                <p className="text-sm text-gray-500 dark:text-gray-300">
+                <p className="text-sm text-gray-500 dark:text-gray-400">
                   Product added to your cart.
                 </p>
               </div>
 
               <button
                 onClick={() => setPopup(false)}
-                className="text-gray-500 ml-3"
+                className="ml-3 text-gray-400 hover:text-[#6D28D9] transition"
               >
                 ✕
               </button>
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Pages */}
         <Routes>
-          <Route path="/" element={
-            <>
-              <Hero />
-              <TopSelling />
-              <TopRated/>
-              <WinterOff />
-              <Testimonial />
-              <Footer />
-            </>
-          } />
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                <TopSelling />
+                <TopRated />
+                <WinterOff />
+                <Testimonial />
+                <Footer />
+              </>
+            }
+          />
 
           <Route path="/topRated" element={<TopRated />} />
-          <Route path="/kidsWear" element={<KidsWear handleCart={handleCart} />} />
-          <Route path="/menWear" element={<MenWear handleCart={handleCart} />} />
-          <Route path="/electronics" element={<Electronics handleCart={handleCart} />} />
-          <Route path="/cartPage" element={<CartPage cart={cart} setCart={setCart} />} />
-          <Route path="/detailOffSearched/:id" element={<DetailsOffSearched handleCart={handleCart} />} />
+
+          <Route
+            path="/kidsWear"
+            element={<KidsWear handleCart={handleCart} />}
+          />
+
+          <Route
+            path="/menWear"
+            element={<MenWear handleCart={handleCart} />}
+          />
+
+          <Route
+            path="/electronics"
+            element={<Electronics handleCart={handleCart} />}
+          />
+
+          <Route
+            path="/cartPage"
+            element={
+              <ProtectedRoutes isLogin={isLogin}>
+                <CartPage cart={cart} setCart={setCart} />
+              </ProtectedRoutes>
+            }
+          />
+
+          <Route
+            path="/detailOffSearched/:id"
+            element={<DetailsOffSearched handleCart={handleCart} />}
+          />
+
+          <Route
+            path="/login"
+            element={<Login handleLogin={handleLogin} />}
+          />
         </Routes>
       </div>
     </div>
-  )
+  );
 }
+
 export default App;
