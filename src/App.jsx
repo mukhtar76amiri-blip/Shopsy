@@ -19,6 +19,7 @@ import ProtectedRoutes from "./Components/ProtectedRoutes.jsx";
 import Login from "./pages/Login.jsx";
 import AdminLayout from "./Admin/AdminLeyout.jsx";
 import Dashboard from "./Admin/Dashboard.jsx";
+import Products from "./Admin/Products.jsx";
 import { products as initialProducts } from "./data/products";
 
 
@@ -195,7 +196,7 @@ function App() {
 
           <Route
             path="/detailOffSearched/:id"
-            element={<DetailsOffSearched handleCart={handleCart}  products={productsList}/>}
+            element={<DetailsOffSearched handleCart={handleCart} products={productsList} />}
           />
 
           <Route
@@ -204,6 +205,12 @@ function App() {
           />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
+
+            <Route
+              path="products"
+              element={<Products products={productsList} setProducts={setProductsList}/>} 
+            />
+  
           </Route>
         </Routes>
       </div>

@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion , AnimatePresence} from "framer-motion";
 import {
     FaPlus,
     FaEdit,
@@ -10,9 +10,13 @@ import {
     FaSave,
 } from "react-icons/fa";
 
+
 function Products({ products, setProducts }) {
     const [showForm, setShowForm] = useState(false);
     const [editingId, setEditingId] = useState(null);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [productToDelete, setProductToDelete] = useState(null);
+
 
     const initialForm = {
         title: "",
@@ -91,16 +95,18 @@ function Products({ products, setProducts }) {
     }
 
     // Delete Product
-    function handleDelete(id) {
-        const confirmDelete = window.confirm(
-            "Are you sure you want to delete this product?"
+    function confirmDelete(product) {
+        setProductToDelete(product);
+        setShowDeleteModal(true);
+    }
+
+    function handleDelete() {
+        setProducts((prev) =>
+            prev.filter((item) => item.id !== productToDelete.id)
         );
 
-        if (confirmDelete) {
-            setProducts((prev) =>
-                prev.filter((product) => product.id !== id)
-            );
-        }
+        setShowDeleteModal(false);
+        setProductToDelete(null);
     }
 
     return (
@@ -211,7 +217,7 @@ function Products({ products, setProducts }) {
                                             </button>
 
                                             <button
-                                                onClick={() => handleDelete(product.id)}
+                                                onClick={() => confirmDelete(product)}
                                                 title="Delete Product"
                                                 className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-100 text-red-600 transition hover:bg-red-600 hover:text-white dark:bg-red-900/30"
                                             >
@@ -369,8 +375,64 @@ function Products({ products, setProducts }) {
                 )}
 
             </div>
+            <AnimatePresence>
+                {showDeleteModal && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+                    >
+                        <motion.div
+                            initial={{ scale: 0.8, opacity: 0, y: 30 }}
+                            animate={{ scale: 1, opacity: 1, y: 0 }}
+                            exit={{ scale: 0.8, opacity: 0, y: 30 }}
+                            transition={{ duration: 0.25 }}
+                            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-gray-800"
+                        >
+                            <div className="mb-4 flex justify-center">
+                                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-3xl dark:bg-red-900/30">
+                                    ⚠️
+                                </div>
+                            </div>
+
+                            <h2 className="mb-2 text-center text-xl font-bold text-gray-800 dark:text-white">
+                                Delete Product?
+                            </h2>
+
+                            <p className="mb-6 text-center text-gray-500 dark:text-gray-300">
+                                Are you sure you want to delete{" "}
+                                <span className="font-semibold text-red-500">
+                                    {productToDelete?.title}
+                                </span>
+                                ? This action cannot be undone.
+                            </p>
+
+                            <div className="flex justify-center gap-3">
+                                <button
+                                    onClick={() => {
+                                        setShowDeleteModal(false);
+                                        setProductToDelete(null);
+                                    }}
+                                    className="rounded-lg bg-gray-200 px-5 py-2 font-semibold text-gray-700 transition hover:bg-gray-300 dark:bg-gray-700 dark:text-white"
+                                >
+                                    Cancel
+                                </button>
+
+                                <button
+                                    onClick={handleDelete}
+                                    className="rounded-lg bg-red-600 px-5 py-2 font-semibold text-white transition hover:bg-red-700"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
         </div>
+
     );
 }
 
