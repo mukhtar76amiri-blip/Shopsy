@@ -2,7 +2,6 @@
 import { Route, Routes } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
 import Electronics from "./pages/Electronics";
 import Footer from "./Components/Footer";
 import Hero from "./Components/Hero";
@@ -25,7 +24,6 @@ import { products as initialProducts } from "./data/products";
 
 function App() {
   const [popup, setPopup] = useState(false);
-
   useEffect(() => {
     if (popup) {
       const timer = setTimeout(() => {
@@ -35,6 +33,26 @@ function App() {
       return () => clearTimeout(timer);
     }
   }, [popup]);
+
+  const [productsList, setProductsList] = useState(() => {
+    const savedProducts = localStorage.getItem("shopsy-products");
+
+    if (savedProducts) {
+      try {
+        return JSON.parse(savedProducts);
+      } catch {
+        return initialProducts;
+      }
+    }
+
+    return initialProducts;
+  });
+  useEffect(() => {
+    localStorage.setItem(
+      "shopsy-products",
+      JSON.stringify(productsList)
+    );
+  }, [productsList]);
 
   // Dark Mode
   const [darkMode, setDarkmode] = useState(() => {
@@ -84,25 +102,6 @@ function App() {
     setIsLogin(false);
   }
 
-  const [productsList, setProductsList] = useState(() => {
-    const savedProducts = localStorage.getItem("shopsy-products");
-
-    if (savedProducts) {
-      try {
-        return JSON.parse(savedProducts);
-      } catch {
-        return initialProducts;
-      }
-    }
-
-    return initialProducts;
-  });
-  useEffect(() => {
-    localStorage.setItem(
-      "shopsy-products",
-      JSON.stringify(productsList)
-    );
-  }, [productsList]);
 
   return (
     <div className={darkMode ? "dark" : ""}>
@@ -113,6 +112,7 @@ function App() {
           toggleTheme={toggleTheme}
           isLogin={isLogin}
           handleLogout={handleLogout}
+          products={productsList}
         />
 
         <SecondNavbar />
@@ -171,17 +171,17 @@ function App() {
 
           <Route
             path="/kidsWear"
-            element={<KidsWear handleCart={handleCart} isLogin={isLogin} />}
+            element={<KidsWear handleCart={handleCart} isLogin={isLogin} products={productsList} />}
           />
 
           <Route
             path="/menWear"
-            element={<MenWear handleCart={handleCart} isLogin={isLogin} />}
+            element={<MenWear handleCart={handleCart} isLogin={isLogin} products={productsList} />}
           />
 
           <Route
             path="/electronics"
-            element={<Electronics handleCart={handleCart} isLogin={isLogin} />}
+            element={<Electronics handleCart={handleCart} isLogin={isLogin} products={productsList} />}
           />
 
           <Route
@@ -195,7 +195,7 @@ function App() {
 
           <Route
             path="/detailOffSearched/:id"
-            element={<DetailsOffSearched handleCart={handleCart} />}
+            element={<DetailsOffSearched handleCart={handleCart}  products={productsList}/>}
           />
 
           <Route

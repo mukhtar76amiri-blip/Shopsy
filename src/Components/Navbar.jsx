@@ -5,7 +5,7 @@ import { FiUser } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
 import Search from "./Search";
 
-function Navbar({ darkMode, toggleTheme, isLogin, handleLogout }) {
+function Navbar({ darkMode, toggleTheme, isLogin, handleLogout,products }) {
     return (
         <header className="sticky top-0 z-50 w-full border-b border-violet-100/70 dark:border-white/10 bg-white/85 dark:bg-[#0B1020]/90 backdrop-blur-xl transition-colors duration-500">
 
@@ -30,7 +30,7 @@ function Navbar({ darkMode, toggleTheme, isLogin, handleLogout }) {
 
                     {/* Search */}
                     <div className="hidden sm:block">
-                        <Search />
+                        <Search products={products} />
                     </div>
 
                     {/* Theme Toggle */}
@@ -77,7 +77,7 @@ function Navbar({ darkMode, toggleTheme, isLogin, handleLogout }) {
 
             {/* Mobile Search */}
             <div className="sm:hidden px-4 pb-3">
-                <Search />
+                <Search products={products} />
             </div>
 
         </header>

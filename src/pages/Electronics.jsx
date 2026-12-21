@@ -2,7 +2,6 @@
 import { motion } from "framer-motion";
 import { FaStar, FaShoppingCart, FaLaptop, FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { products } from "../data/products";
 import { useNavigate } from "react-router-dom";
 
 const containerVariants = {
@@ -29,7 +28,7 @@ const cardVariants = {
     },
 };
 
-function Electronics({ handleCart, isLogin }) {
+function Electronics({ handleCart, isLogin , products }) {
     const navigate = useNavigate();
     const electronics = products.filter(
         product => product.category === "electronics"

@@ -7,7 +7,7 @@ import {
     FaArrowRight
 } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
-import { products } from "../data/products";
+
 
 const containerVariants = {
     hidden: {},
@@ -33,7 +33,7 @@ const cardVariants = {
     },
 };
 
-function KidsWear({ handleCart, isLogin }) {
+function KidsWear({ handleCart, isLogin , products}) {
     const navigate = useNavigate();
     const kidsWear = products.filter(
         product => product.category === "kidsWear"

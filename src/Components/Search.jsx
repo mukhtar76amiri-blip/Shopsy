@@ -1,10 +1,9 @@
 
 import { useState } from "react";
-import { products } from "../data/products";
 import { FaSearch, FaTimes } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
-function Search() {
+function Search({ products }) {
     const [search, setSearch] = useState("");
     const [open, setOpen] = useState(false);
 
