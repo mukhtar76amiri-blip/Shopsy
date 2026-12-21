@@ -20,6 +20,7 @@ import ProtectedRoutes from "./Components/ProtectedRoutes.jsx";
 import Login from "./pages/Login.jsx";
 import AdminLayout from "./Admin/AdminLeyout.jsx";
 import Dashboard from "./Admin/Dashboard.jsx";
+import { products as initialProducts } from "./data/products";
 
 
 function App() {
@@ -82,6 +83,26 @@ function App() {
   function handleLogout() {
     setIsLogin(false);
   }
+
+  const [productsList, setProductsList] = useState(() => {
+    const savedProducts = localStorage.getItem("shopsy-products");
+
+    if (savedProducts) {
+      try {
+        return JSON.parse(savedProducts);
+      } catch {
+        return initialProducts;
+      }
+    }
+
+    return initialProducts;
+  });
+  useEffect(() => {
+    localStorage.setItem(
+      "shopsy-products",
+      JSON.stringify(productsList)
+    );
+  }, [productsList]);
 
   return (
     <div className={darkMode ? "dark" : ""}>
@@ -150,12 +171,12 @@ function App() {
 
           <Route
             path="/kidsWear"
-            element={<KidsWear handleCart={handleCart} />}
+            element={<KidsWear handleCart={handleCart} isLogin={isLogin} />}
           />
 
           <Route
             path="/menWear"
-            element={<MenWear handleCart={handleCart} />}
+            element={<MenWear handleCart={handleCart} isLogin={isLogin} />}
           />
 
           <Route
@@ -182,7 +203,7 @@ function App() {
             element={<Login handleLogin={handleLogin} />}
           />
           <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Dashboard/>} />
+            <Route index element={<Dashboard />} />
           </Route>
         </Routes>
       </div>

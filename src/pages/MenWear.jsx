@@ -6,7 +6,7 @@ import {
     FaTshirt,
     FaArrowRight
 } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { products } from "../data/products";
 
 const containerVariants = {
@@ -33,8 +33,8 @@ const cardVariants = {
     },
 };
 
-function MenWear({ handleCart }) {
-
+function MenWear({ handleCart , isLogin }) {
+    const navigate = useNavigate();
     const menWear = products.filter(
         product => product.category === "menWear"
     );
@@ -177,7 +177,7 @@ function MenWear({ handleCart }) {
                                     <motion.button
                                         whileHover={{ scale: 1.03 }}
                                         whileTap={{ scale: 0.95 }}
-                                        onClick={() => handleCart(item)}
+                                        onClick={() => { if (isLogin) { handleCart(item); } else { navigate("/login"); } }}
                                         className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-2.5 text-xs font-bold text-white shadow-md shadow-violet-500/20 transition hover:shadow-violet-500/40 sm:text-sm"
                                     >
                                         <FaShoppingCart size={12} />
