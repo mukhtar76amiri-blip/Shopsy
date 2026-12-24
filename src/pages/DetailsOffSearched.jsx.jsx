@@ -12,7 +12,7 @@ import {
 
 import { products } from "../data/products";
 
-function DetailsOffSearched({ handleCart }) {
+function DetailsOffSearched({ handleCart , isLogin , products }) {
 
     const { id } = useParams();
 
@@ -161,7 +161,7 @@ function DetailsOffSearched({ handleCart }) {
                         <motion.button
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.96 }}
-                            onClick={() => handleCart(product)}
+                            onClick={() => { if (isLogin) { handleCart(product); } else { navigate("/login"); } }}
                             className="mt-9 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 font-bold text-white shadow-lg shadow-violet-500/20 transition hover:shadow-violet-500/40"
                         >
                             <FaShoppingCart />
