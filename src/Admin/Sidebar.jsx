@@ -1,5 +1,5 @@
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   FaHome,
   FaBox,
@@ -18,7 +18,14 @@ const menuItems = [
   { name: "Analytics", path: "/admin/analytics", icon: FaChartLine },
 ];
 
-function Sidebar({ onClose }) {
+function Sidebar({ onClose, handleAdminLogout }) {
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    handleAdminLogout();
+    navigate("/admin-login", { replace: true });
+  }
+
   return (
     <aside className="flex h-screen w-64 min-w-64 shrink-0 flex-col overflow-hidden border-r border-purple-100 bg-white p-5 dark:border-gray-700 dark:bg-[#1E293B]">
 
@@ -68,20 +75,35 @@ function Sidebar({ onClose }) {
 
       {/* Bottom Menu */}
       <div className="shrink-0 space-y-2 border-t border-gray-100 pt-5 dark:border-gray-700">
-        <button className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-500 transition hover:bg-purple-50 hover:text-purple-700 dark:text-gray-300 dark:hover:bg-gray-700">
+
+        <button
+          type="button"
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-500 transition hover:bg-purple-50 hover:text-purple-700 dark:text-gray-300 dark:hover:bg-gray-700"
+        >
           <FaCog size={17} />
           Settings
         </button>
 
-        <NavLink
-          to="/"
-          className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-red-500 transition hover:bg-red-50 dark:hover:bg-red-900/20"
+        {/* Logout Admin */}
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-red-500 transition hover:bg-red-50 dark:hover:bg-red-900/20"
         >
           <FaSignOutAlt size={17} />
+          Logout Admin
+        </button>
+
+        {/* Back to Store */}
+        <NavLink
+          to="/"
+          className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-500 transition hover:bg-purple-50 hover:text-purple-700 dark:text-gray-300 dark:hover:bg-gray-700"
+        >
+          <FaHome size={17} />
           Back to Store
         </NavLink>
-      </div>
 
+      </div>
     </aside>
   );
 }

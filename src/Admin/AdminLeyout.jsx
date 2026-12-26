@@ -2,14 +2,15 @@
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 
-
-function AdminLayout() {
+function AdminLayout({ handleAdminLogout }) {
   return (
     <div className="flex min-h-screen w-full max-w-full overflow-x-hidden bg-[#F8F9FF] dark:bg-[#080D1B]">
 
       {/* Sidebar */}
       <div className="hidden h-screen w-64 min-w-64 shrink-0 lg:block">
-        <Sidebar/>
+        <Sidebar
+          handleAdminLogout={handleAdminLogout}
+        />
       </div>
 
       {/* Main Content */}

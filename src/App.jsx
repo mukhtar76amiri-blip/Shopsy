@@ -2,6 +2,7 @@
 import { Route, Routes } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+
 import Electronics from "./pages/Electronics";
 import Footer from "./Components/Footer";
 import Hero from "./Components/Hero";
@@ -13,20 +14,27 @@ import Testimonial from "./Components/Testimonial";
 import TopRated from "./Components/TopRated";
 import TopSelling from "./Components/TopSelling";
 import WinterOff from "./Components/WinterOff";
+
 import CartPage from "./pages/CartPage";
 import DetailsOffSearched from "./pages/DetailsOffSearched.jsx";
 import ProtectedRoutes from "./Components/ProtectedRoutes.jsx";
 import Login from "./pages/Login.jsx";
+
+// Admin imports
 import AdminLayout from "./Admin/AdminLeyout.jsx";
 import Dashboard from "./Admin/Dashboard.jsx";
 import Products from "./Admin/Products.jsx";
-import { products as initialProducts } from "./data/products";
 import Order from "./Admin/Order.jsx";
+import Users from "./Admin/Users.jsx";
+import AdminLogin from "./Admin/AdminLogin.jsx";
+import AdminProtectedRoutes from "./Components/AdminProtectedRoutes.jsx";
 
-
+import { products as initialProducts } from "./data/products";
 
 function App() {
   const [popup, setPopup] = useState(false);
+
+  // Popup
   useEffect(() => {
     if (popup) {
       const timer = setTimeout(() => {
@@ -37,6 +45,7 @@ function App() {
     }
   }, [popup]);
 
+  // Products
   const [productsList, setProductsList] = useState(() => {
     const savedProducts = localStorage.getItem("shopsy-products");
 
@@ -50,6 +59,7 @@ function App() {
 
     return initialProducts;
   });
+
   useEffect(() => {
     localStorage.setItem(
       "shopsy-products",
@@ -59,8 +69,7 @@ function App() {
 
   // Dark Mode
   const [darkMode, setDarkmode] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme === "dark";
+    return localStorage.getItem("theme") === "dark";
   });
 
   useEffect(() => {
@@ -94,7 +103,7 @@ function App() {
     setPopup(true);
   }
 
-  // Authentication
+  // Customer Authentication
   const [isLogin, setIsLogin] = useState(false);
 
   function handleLogin() {
@@ -105,6 +114,45 @@ function App() {
     setIsLogin(false);
   }
 
+  // Admin Authentication
+
+  // Admin Authentication
+  const [isAdminLogin, setIsAdminLogin] = useState(() => {
+    return localStorage.getItem("shopsy-admin-login") === "true";
+  });
+
+  // Admin Login
+  function handleAdminLogin(email, password) {
+    const adminEmail = "admin@shopsy.com";
+    const adminPassword = "Shopsy@2026";
+
+    const enteredEmail = email.trim().toLowerCase();
+    const enteredPassword = password.trim();
+
+    if (
+      enteredEmail === adminEmail &&
+      enteredPassword === adminPassword
+    ) {
+      localStorage.setItem("shopsy-admin-login", "true");
+      setIsAdminLogin(true);
+      return true;
+    }
+
+    return false;
+  }
+
+  // Admin Logout
+  function handleAdminLogout() {
+    localStorage.removeItem("shopsy-admin-login");
+    setIsAdminLogin(false);
+  }
+
+
+  // Admin Logout
+  function handleAdminLogout() {
+    localStorage.removeItem("shopsy-admin-login");
+    setIsAdminLogin(false);
+  }
 
   return (
     <div className={darkMode ? "dark" : ""}>
@@ -154,8 +202,9 @@ function App() {
           )}
         </AnimatePresence>
 
-        {/* Pages */}
+        {/* Routes */}
         <Routes>
+          {/* Home */}
           <Route
             path="/"
             element={
@@ -172,21 +221,41 @@ function App() {
 
           <Route path="/topRated" element={<TopRated />} />
 
+          {/* Shopping Pages */}
           <Route
             path="/kidsWear"
-            element={<KidsWear handleCart={handleCart} isLogin={isLogin} products={productsList} />}
+            element={
+              <KidsWear
+                handleCart={handleCart}
+                isLogin={isLogin}
+                products={productsList}
+              />
+            }
           />
 
           <Route
             path="/menWear"
-            element={<MenWear handleCart={handleCart} isLogin={isLogin} products={productsList} />}
+            element={
+              <MenWear
+                handleCart={handleCart}
+                isLogin={isLogin}
+                products={productsList}
+              />
+            }
           />
 
           <Route
             path="/electronics"
-            element={<Electronics handleCart={handleCart} isLogin={isLogin} products={productsList} />}
+            element={
+              <Electronics
+                handleCart={handleCart}
+                isLogin={isLogin}
+                products={productsList}
+              />
+            }
           />
 
+          {/* Cart */}
           <Route
             path="/cartPage"
             element={
@@ -196,25 +265,54 @@ function App() {
             }
           />
 
+          {/* Product Details */}
           <Route
             path="/detailOffSearched/:id"
-            element={<DetailsOffSearched handleCart={handleCart} products={productsList} />}
+            element={
+              <DetailsOffSearched
+                handleCart={handleCart}
+                products={productsList}
+              />
+            }
           />
 
+          {/* Customer Login */}
           <Route
             path="/login"
             element={<Login handleLogin={handleLogin} />}
           />
-          <Route path="/admin" element={<AdminLayout />}>
+
+          {/* Admin Login */}
+          <Route
+            path="/admin-login"
+            element={
+              <AdminLogin handleAdminLogin={handleAdminLogin} />
+            }
+          />
+
+          {/* Protected Admin Routes */}
+          <Route
+            path="/admin"
+            element={
+              <AdminProtectedRoutes isAdminLogin={isAdminLogin}>
+                <AdminLayout handleAdminLogout={handleAdminLogout} />
+              </AdminProtectedRoutes>
+            }
+          >
             <Route index element={<Dashboard />} />
-            <Route path="orders" element={<Order/>} />
-            
+            <Route path="orders" element={<Order />} />
+            <Route path="users" element={<Users />} />
+
             <Route
               path="products"
-              element={<Products products={productsList} setProducts={setProductsList}/>} 
+              element={
+                <Products
+                  products={productsList}
+                  setProducts={setProductsList}
+                />
+              }
             />
           </Route>
-          
         </Routes>
       </div>
     </div>
