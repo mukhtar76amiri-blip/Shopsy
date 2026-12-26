@@ -20,11 +20,11 @@ const menuItems = [
 
 function Sidebar({ onClose }) {
   return (
-    <aside className="flex h-full w-64 flex-col border-r border-purple-100 bg-white p-5 dark:border-gray-700 dark:bg-[#1E293B]">
+    <aside className="flex h-screen w-64 min-w-64 shrink-0 flex-col overflow-hidden border-r border-purple-100 bg-white p-5 dark:border-gray-700 dark:bg-[#1E293B]">
 
       {/* Logo */}
-      <div className="mb-10 flex items-center gap-3">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#A855F7] text-xl font-bold text-white">
+      <div className="mb-10 flex shrink-0 items-center gap-3">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#A855F7] text-xl font-bold text-white">
           S
         </div>
 
@@ -37,11 +37,11 @@ function Sidebar({ onClose }) {
       </div>
 
       {/* Menu */}
-      <p className="mb-4 text-xs font-bold uppercase tracking-widest text-gray-400">
+      <p className="mb-4 shrink-0 text-xs font-bold uppercase tracking-widest text-gray-400">
         Main Menu
       </p>
 
-      <nav className="flex-1 space-y-2">
+      <nav className="min-h-0 flex-1 space-y-2">
         {menuItems.map((item) => {
           const Icon = item.icon;
 
@@ -67,7 +67,7 @@ function Sidebar({ onClose }) {
       </nav>
 
       {/* Bottom Menu */}
-      <div className="space-y-2 border-t border-gray-100 pt-5 dark:border-gray-700">
+      <div className="shrink-0 space-y-2 border-t border-gray-100 pt-5 dark:border-gray-700">
         <button className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-500 transition hover:bg-purple-50 hover:text-purple-700 dark:text-gray-300 dark:hover:bg-gray-700">
           <FaCog size={17} />
           Settings
@@ -81,6 +81,7 @@ function Sidebar({ onClose }) {
           Back to Store
         </NavLink>
       </div>
+
     </aside>
   );
 }
